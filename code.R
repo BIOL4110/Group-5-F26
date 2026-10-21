@@ -134,4 +134,5 @@ mass_prev_log
 
 ## 19. now, categorizing mass by small, medium, large
 
-## 20. graphing 
+## 20. graphing bodymass vs categories
+
