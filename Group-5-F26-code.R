@@ -132,7 +132,17 @@ mass_prev_log<-ggplot(avonet_prevalence,
   theme_classic()
 mass_prev_log
 
-## 19. now, categorizing mass by small, medium, large
+## 19. now, categorizing mass by small, medium, large for avonet_competence
 
-## 20. graphing bodymass vs categories
+## 20. saving table to its own file
+
+## 21. then, categorizing mass by small, medium, large for avonet_prevalence
+
+## 22. saving table to its own file
+
+## 23. graphing categorical bodymass vs competence
+
+## 24. graphing categorical bodymass vs prevalence
+
+## 25. statistical analyses (if needed)
 
