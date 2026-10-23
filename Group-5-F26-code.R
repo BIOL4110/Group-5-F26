@@ -132,17 +132,67 @@ mass_prev_log<-ggplot(avonet_prevalence,
   theme_classic()
 mass_prev_log
 
-## 19. now, categorizing mass by small, medium, large for avonet_competence
+## 19. now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
+avonet_competence <- avonet_competence |> 
+  mutate(mass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
-## 20. saving table to its own file
+str(avonet_competence)
 
-## 21. then, categorizing mass by small, medium, large for avonet_prevalence
+## 20. then, categorizing mass by small, medium, large for avonet_prevalence
+avonet_prevalence <- avonet_prevalence |> 
+  mutate(mass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
-## 22. saving table to its own file
+str(avonet_prevalence)
 
-## 23. graphing categorical bodymass vs competence
+## 21. graphing categorical bodymass vs competence
+mass_pfu_cat<-ggplot(avonet_competence,
+                     aes(mass_log,pfu_dose_log, colour=mass_category))+
+  geom_point()+
+  geom_smooth(method=lm, color="black", alpha=0.5)+
+  scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
+  xlab("Log Body mass (g)")+
+  ylab("Log Mean PFU Dose (PFU/ml)")+
+  theme_classic()
 
-## 24. graphing categorical bodymass vs prevalence
+mass_pfu_cat
+
+## 22. graphing categorical bodymass vs prevalence
+mass_prev_cat<-ggplot(avonet_prevalence,
+                     aes(amass_log,prevperc_log, colour=mass_category))+
+  geom_point()+
+  geom_smooth(method=lm, color="black", alpha=0.5)+
+  scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
+  xlab("Log Body mass (g)")+
+  ylab("Prevalence (%)")+
+  theme_classic()
+
+mass_prev_cat
+
+## 23. Graphing with bins for competence
+mass_pfu_bins <- ggplot(avonet_competence, 
+  aes(mass_category, pfu_dose_log, colour = mass_category))+ 
+  geom_boxplot(alpha = 0.7)+
+  geom_jitter(alpha = 0.3)+
+  scale_color_manual(values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
+  scale_x_discrete(limits = c("Small", "Medium","Large"))+
+  xlab("Body Mass Category")+
+  ylab("Log Mean PFU Dose")+
+  theme_classic()
+
+mass_pfu_bins
+
+## 24. Graphing with bins for prevalence
+mass_prev_bins <- ggplot(avonet_prevalence, 
+                        aes(mass_category, prevperc_log, colour = mass_category))+ 
+  geom_boxplot(alpha = 0.7)+
+  geom_jitter(alpha = 0.3)+
+  scale_color_manual(values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
+  scale_x_discrete(limits = c("Small", "Medium","Large"))+
+  xlab("Body Mass Category")+
+  ylab("Prevalence (%)")+
+  theme_classic()
+
+mass_prev_bins
 
 ## 25. statistical analyses (if needed)
 
