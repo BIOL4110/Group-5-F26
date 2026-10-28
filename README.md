@@ -3,7 +3,7 @@ Group 5
 
 Bird Body Mass & West Nile Virus Transmission
 
-Project investigates the relationship between bird body mass and West Nile Virus (WNV) using competence dose (pfu/ml) and prevalence. Combined bird body mass data from [AVONET] (https://figshare.com/s/b990722d72a26b5bfead) with [WNV host competence and prevalence datasets] (https://zenodo.org/records/20024101).
+Project investigates the relationship between bird body mass and West Nile Virus (WNV) using competence dose (pfu/ml) and prevalence. Combined bird body mass data from [AVONET](https://figshare.com/s/b990722d72a26b5bfead) with [WNV host competence and prevalence datasets](https://zenodo.org/records/20024101).
 
 Used R to clean and merge datasets, create scatterplots, and boxplots, and perform one-way ANOVA and linear regression for statistical analyses.
 
@@ -11,8 +11,10 @@ DATA SOURCES, CITATION, LICENCE
 1. WNV Host Competence and Prevalence
 Richter-Boix, A., Rodríguez Grabalosa, J., Bogdanović, N., Cerecedo-Iglesias, C., Wint, W., Olyzadeh, R., Hartung, T., Koopmans, M., Marini, G., Re, D., Sikkema, R., & Bartumeus, F. (2026). WNV host competence and host prevalence [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.20024101
 
-[WNV Host Competence](WNV_Host_Competence.xlsx)
-[WNV Host Prevalence](WNV_Host_Prevalence.xlsx)
+[WNV Host Competence](https://zenodo.org/records/20024101/files/WNV_Host_Competence.xlsx?download=1)
+and
+[WNV Host Prevalence](https://zenodo.org/records/20024101/files/WNV_Host_Prevalence.xlsx?download=1)
+
 
 License: Creative Commons Attribution 4.0 International
 
