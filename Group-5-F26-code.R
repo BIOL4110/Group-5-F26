@@ -81,13 +81,16 @@ mass_pfu <- ggplot(avonet_competence,
   theme_classic()
 mass_pfu
 
-## 13. because of outliers, trying log transformed figure. adding log columns for mass and pfu_dose
+## 13.a) because of outliers, trying log transformed figure. adding log columns for mass and pfu_dose
 avonet_competence <- avonet_competence |> 
   mutate(mass_log =log10(mass),
          pfu_dose_log=log10(pfu_dose))
-
 head(avonet_competence)
 
+## 13.b) save updated table with log
+write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
+
+##13.c) graph log mass and log body mass
 mass_pfu_log<-ggplot(avonet_competence,
                 aes(mass_log,pfu_dose_log))+
   geom_point()+
@@ -115,21 +118,30 @@ mass_prev <- ggplot(avonet_prevalence,
   theme_classic()
 mass_prev
 
-## 17. similarly, due to outliers, log table for bodymass vs prev
+## 17.a) similarly, due to outliers, log table for bodymass vs prev; update and save file with log values
 avonet_prevalence <- avonet_prevalence |> 
   mutate(amass_log =log10(mass),
          prevperc_log=log10(prevperc))
+write.csv(avonet_prevalence, "outputs/tables/avonet_prevalence.csv", row.names = FALSE)
+
+##17. b) filter out the 0-values
+avonet_prevalence_filtered <- avonet_prevalence |> 
+  filter(prevperc>0)
 
 str(avonet_prevalence)
 
+##17. c) save table to its own file
+write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered.csv",row.names = FALSE)
+
 ## 18. now log figure for bodymass vs prevalence%
-mass_prev_log<-ggplot(avonet_prevalence,
+mass_prev_log<-ggplot(avonet_prevalence_filtered,
                 aes(amass_log,prevperc_log))+
   geom_point()+
   geom_smooth(method=lm, color="blue", alpha=0.5)+
   xlab("Body mass (g)")+
   ylab("Prevalence (%)")+
   theme_classic()
+
 mass_prev_log
 
 ## 19. now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
@@ -139,10 +151,10 @@ avonet_competence <- avonet_competence |>
 str(avonet_competence)
 
 ## 20. then, categorizing mass by small, medium, large for avonet_prevalence
-avonet_prevalence <- avonet_prevalence |> 
-  mutate(mass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
+avonet_prevalence_filtered <- avonet_prevalence_filtered |> 
+  mutate(amass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
-str(avonet_prevalence)
+str(avonet_prevalence_filtered)
 
 ## 21. graphing categorical bodymass vs competence
 mass_pfu_cat<-ggplot(avonet_competence,
@@ -157,8 +169,8 @@ mass_pfu_cat<-ggplot(avonet_competence,
 mass_pfu_cat
 
 ## 22. graphing categorical bodymass vs prevalence
-mass_prev_cat<-ggplot(avonet_prevalence,
-                     aes(amass_log,prevperc_log, colour=mass_category))+
+mass_prev_cat<-ggplot(avonet_prevalence_filtered,
+                     aes(amass_log,prevperc_log, colour=amass_category))+
   geom_point()+
   geom_smooth(method=lm, color="black", alpha=0.5)+
   scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
@@ -182,8 +194,8 @@ mass_pfu_bins <- ggplot(avonet_competence,
 mass_pfu_bins
 
 ## 24. Graphing with bins for prevalence
-mass_prev_bins <- ggplot(avonet_prevalence, 
-                        aes(mass_category, prevperc_log, colour = mass_category))+ 
+mass_prev_bins <- ggplot(avonet_prevalence_filtered, 
+                        aes(amass_category, prevperc_log, colour = amass_category))+ 
   geom_boxplot(alpha = 0.7)+
   geom_jitter(alpha = 0.3)+
   scale_color_manual(values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
@@ -194,5 +206,31 @@ mass_prev_bins <- ggplot(avonet_prevalence,
 
 mass_prev_bins
 
-## 25. statistical analyses (if needed)
+## 25. statistical analyses -- October 27 - new session
+avonet_competence <- read.csv("outputs/tables/avonet_competence.csv") ##only do this step if you're in a new session
+avonet_prevalence_filtered <- read.csv("outputs/tables/avonet_prevalence_filtered.csv") ##only do this step if you're in a new session
+head(avonet_prevalence_filtered)
+head(avonet_competence)
 
+## note for step 25 --> make sure to reload avonet_competence and avonet_prevalence_filtered, if you are doing a new session! I had to do this ;D, but if you are doing it in one session, no need to reload it or reread the files ;D!
+
+## 25.a)i) anova for pfu to answer "does mean log pfu dose differ among small, medium, and large birds?"
+anova_pfu <- aov(pfu_dose_log~mass_category,
+                 data = avonet_competence)
+summary(anova_pfu)
+
+## 25.a)ii) anova for prev to answer "does mean prevalence differ among the three categories?"
+anova_prev <- aov(prevperc_log~amass_category,
+                  data=avonet_prevalence_filtered)
+summary(anova_prev)
+## 25.b)i) linear regression for pfu to answer "does log PFU dose change as log body mass increases?"
+lm_pfu <- lm(pfu_dose_log~mass_log,
+             avonet_competence)
+summary(lm_pfu)
+
+## 25.b)ii) linear regression for prev to answer "does prevalence change as log body mass increases?"
+lm_prev <- lm(prevperc_log ~ amass_log,
+              data=avonet_prevalence_filtered)
+summary(lm_prev)
+
+## 26.
