@@ -1,0 +1,27 @@
+"order","family","species","mass","positive_individuals","total_tested","prevperc","amass_log","prevperc_log"
+"Accipitriformes","Accipitridae","Accipiter gentilis",866,34,107,31.7757009345794,2.93751789201735,1.50209513935705
+"Accipitriformes","Accipitridae","Accipiter nisus",220.8,18,79,22.7848101265823,2.34399906905716,1.35764541381286
+"Accipitriformes","Accipitridae","Buteo buteo",759.1,17,299,5.68561872909699,2.88029899142575,0.754777733053844
+"Accipitriformes","Accipitridae","Circus aeruginosus",704.1,2,8,25,2.84763434431826,1.39794000867204
+"Accipitriformes","Accipitridae","Haliaeetus albicilla",4729.3,5,191,2.61780104712042,3.67479686407085,0.417936637088291
+"Accipitriformes","Accipitridae","Milvus milvus",1071.8,4,60,6.66666666666667,3.03011375270759,0.823908740944319
+"Anseriformes","Anatidae","Anas platyrhynchos",843.4,14,78,17.9487179487179,2.92603359667884,1.25403343298776
+"Anseriformes","Anatidae","Anser anser",3302.4,2,7,28.5714285714286,3.5188296756111,1.45593195564972
+"Columbiformes","Columbidae","Columba palumbus",490,37,512,7.2265625,2.69019608002851,0.858931763091164
+"Falconiformes","Falconidae","Falco subbuteo",208.2,2,6,33.3333333333333,2.31848072517452,1.52287874528034
+"Falconiformes","Falconidae","Falco tinnunculus",183.2,24,173,13.8728323699422,2.26292546933183,1.14216513858281
+"Galliformes","Numididae","Numida meleagris",1299,5,8,62.5,3.11360915107303,1.79588001734408
+"Galliformes","Phasianidae","Centrocercus urophasianus",1902.5,3,158,1.89873417721519,3.27932466544261,0.27846416776524
+"Galliformes","Phasianidae","Pavo cristatus",4154.8,6,18,33.3333333333333,3.61855012294879,1.52287874528034
+"Galliformes","Phasianidae","Phasianus colchicus",1120.3,6,14,42.8571428571429,3.04933433597228,1.63202321470541
+"Gruiformes","Rallidae","Fulica atra",717.1,2,5,40,2.85557972250172,1.60205999132796
+"Passeriformes","Corvidae","Pica pica",217.5,3,48,6.25,2.33745926129066,0.795880017344075
+"Passeriformes","Paridae","Parus major",16.3,1,8,12.5,1.21218760440396,1.09691001300806
+"Passeriformes","Sylviidae","Acrocephalus palustris",11.5,1,11,9.09090909090909,1.06069784035361,0.958607314841775
+"Passeriformes","Turdidae","Turdus merula",102.7,14,247,5.66801619433198,2.01157044359728,0.753431082418572
+"Pelecaniformes","Ardeidae","Ardea cinerea",1443,1,24,4.16666666666667,3.15926633109349,0.619788758288394
+"Pelecaniformes","Ardeidae","Nycticorax nycticorax",810,6,39,15.3846153846154,2.90848501887865,1.18708664335714
+"Piciformes","Picidae","Dendrocopos major",74.9,2,49,4.08163265306122,1.87448181769947,0.610833915635468
+"Piciformes","Picidae","Picus viridis",176,2,41,4.8780487804878,2.24551266781415,0.688246138944246
+"Strigiformes","Strigidae","Asio otus",296.6,2,27,7.40740740740741,2.47217114669236,0.869666231504994
+"Strigiformes","Strigidae","Strix aluco",472.5,6,36,16.6666666666667,2.67440181284528,1.22184874961636
