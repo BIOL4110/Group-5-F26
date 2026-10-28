@@ -21,7 +21,7 @@ License: Creative Commons Attribution 4.0 International
 2. AVONET Bird Morphology Trait Dataset
 Tobias, J.A., Sheard, C., Pigot, A.L., Devenish, A.J.M., Yang, J., Sayol, F., et al. (2022) AVONET: morphological, ecological and geographical data for all birds. Ecology Letters, 25, 581–597. https://doi.org/10.1111/ele.13898
 
-[AVONET Body Mass](AVONET Supplementary dataset 1.xlsx)
+[AVONET Body Mass](https://figshare.com/ndownloader/files/34480856?private_link=b990722d72a26b5bfead)
 
 License: Creative Commons Attribution 4.0 International
 
