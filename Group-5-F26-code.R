@@ -233,4 +233,16 @@ lm_prev <- lm(prevperc_log ~ amass_log,
               data=avonet_prevalence_filtered)
 summary(lm_prev)
 
-## 26.
+## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
+
+install.packages("performance")
+install.packages("see")
+library(performance)
+
+check_model(anova_pfu)
+
+check_model(anova_prev)
+
+check_model(lm_pfu)
+
+check_model(lm_prev)
