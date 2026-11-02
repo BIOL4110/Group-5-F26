@@ -150,11 +150,17 @@ avonet_competence <- avonet_competence |>
 
 str(avonet_competence)
 
+## 19.a) re-saving file to update for mass_category
+write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
+
 ## 20. then, categorizing mass by small, medium, large for avonet_prevalence
 avonet_prevalence_filtered <- avonet_prevalence_filtered |> 
   mutate(amass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
 str(avonet_prevalence_filtered)
+
+## 20.a) re-saving file to update for amass_category
+write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered.csv",row.names = FALSE)
 
 ## 21. graphing categorical bodymass vs competence
 mass_pfu_cat<-ggplot(avonet_competence,
@@ -207,8 +213,6 @@ mass_prev_bins <- ggplot(avonet_prevalence_filtered,
 mass_prev_bins
 
 ## 25. statistical analyses -- October 27 - new session
-avonet_competence <- read.csv("outputs/tables/avonet_competence.csv") ##only do this step if you're in a new session
-avonet_prevalence_filtered <- read.csv("outputs/tables/avonet_prevalence_filtered.csv") ##only do this step if you're in a new session
 head(avonet_prevalence_filtered)
 head(avonet_competence)
 
@@ -246,3 +250,5 @@ check_model(anova_prev)
 check_model(lm_pfu)
 
 check_model(lm_prev)
+
+## That's it!!!
