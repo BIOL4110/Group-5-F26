@@ -37,5 +37,8 @@ Only one script, but heavily annotated with steps, in order as well: ["Group-5-F
 - performance: install.packages(performance); to evaluate if chosen models fit the data and see the quality of modelfit
     - see: install.packages(see); to generate visuals for diagnostic plots following performance function
     
+## DATA DICTIONARY
+Link to [data dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)
+
 ###### Taylor Florence, Mackenzie Hodgins, Georgia Jones, Antoinette Livingston, & Grace Raymond 
     
