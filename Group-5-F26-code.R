@@ -155,9 +155,9 @@ str(avonet_competence)
 ## 19.a) re-saving file to update for mass_category
 write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
 
-## 20. then, categorizing mass by small, medium, large for avonet_prevalence
+## 20. then, categorizing mass by small, medium, large for avonet_prevalence so that each category has approx. equal number of data 
 avonet_prevalence_filtered <- avonet_prevalence_filtered |> 
-  mutate(amass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
+  mutate(amass_category = case_when(mass<=220.8 ~ "Small", mass <=843.4 ~ "Medium", mass >843.3 ~ "Large" ))
 
 str(avonet_prevalence_filtered)
 
@@ -244,16 +244,15 @@ lm_prev <- lm(prevperc_log ~ amass_log,
               data=avonet_prevalence_filtered)
 summary(lm_prev)
 
-## 25.c) checking for confidence intervals and standard errors
-confint(lm_pfu)
-confint(lm_prev)
+## 25.c) checking for confidence intervals and standard errors for linear regression
 
 library(broom)
-tidy(lm_pfu)
-tidy(lm_prev)
+tidy(lm_pfu,conf.int=TRUE)
+tidy(lm_prev, conf.int=TRUE)
 
-## 25.d) calculating for effect
-
+## 25.d) to calculate confidence intervals and SEM (SEM = sqrt(s^2/n)) for ANOVA
+table(model.frame(anova_pfu)$mass_category)
+table(model.frame(anova_prev)$amass_category)
 ## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
 
 ## note for step 26, please install packages if you do not have it!
@@ -270,7 +269,6 @@ check_model(anova_prev)
 check_model(lm_pfu)
 
 check_model(lm_prev)
-
 
 ## That's it!!!
 
