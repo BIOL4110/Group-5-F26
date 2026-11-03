@@ -248,6 +248,12 @@ summary(lm_prev)
 confint(lm_pfu)
 confint(lm_prev)
 
+library(broom)
+tidy(lm_pfu)
+tidy(lm_prev)
+
+## 25.d) calculating for effect
+
 ## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
 
 ## note for step 26, please install packages if you do not have it!
@@ -264,6 +270,7 @@ check_model(anova_prev)
 check_model(lm_pfu)
 
 check_model(lm_prev)
+
 
 ## That's it!!!
 
