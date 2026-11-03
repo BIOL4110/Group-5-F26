@@ -30,6 +30,7 @@ License: Creative Commons Attribution 4.0 International
 
 ## R SCRIPTS
 Only one script, but heavily annotated with steps, in order as well: ["Group-5-F26-code.R"](https://github.com/BIOL4110/Group-5-F26/blob/main/Group-5-F26-code.R)
+- Note: first 17-20-ish steps of the R-code script was done in one session since most of it was repetitive steps (one night!), so the first/initial R script commit/upload was big
 
 ## REQUIRED R PACKAGES
 - dplyr: install.packages(dplyr); for data cleaning, filtering, summarizing, and joining datasets
@@ -38,7 +39,7 @@ Only one script, but heavily annotated with steps, in order as well: ["Group-5-F
     - see: install.packages(see); to generate visuals for diagnostic plots following performance function
     
 ## DATA DICTIONARY
-Link to [data dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)
+Link to [Data Dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)
 
 ###### Taylor Florence, Mackenzie Hodgins, Georgia Jones, Antoinette Livingston, & Grace Raymond 
     
