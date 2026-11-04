@@ -97,8 +97,8 @@ mass_pfu_log<-ggplot(avonet_competence,
                 aes(mass_log,pfu_dose_log))+
   geom_point()+
   geom_smooth(method=lm, color="red", alpha=0.5)+
-  xlab("Log body mass (g)")+
-  ylab("Log mean PFU Dose (PFU/ml)")+
+  xlab("Log body mass")+
+  ylab("Log mean PFU Dose")+
   theme_classic()
 mass_pfu_log
 
@@ -140,8 +140,8 @@ mass_prev_log<-ggplot(avonet_prevalence_filtered,
                 aes(amass_log,prevperc_log))+
   geom_point()+
   geom_smooth(method=lm, color="blue", alpha=0.5)+
-  xlab("Log body mass (g)")+
-  ylab("Log prevalence (%)")+
+  xlab("Log body mass")+
+  ylab("Log prevalence")+
   theme_classic()
 
 mass_prev_log
