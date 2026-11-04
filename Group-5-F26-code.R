@@ -170,8 +170,8 @@ mass_pfu_cat<-ggplot(avonet_competence,
   geom_point()+
   geom_smooth(method=lm, color="black", alpha=0.5)+
   scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
-  xlab("Log Body mass (g)")+
-  ylab("Log Mean PFU Dose (PFU/ml)")+
+  xlab("Log Body mass")+
+  ylab("Log Mean PFU Dose")+
   theme_classic()
 
 mass_pfu_cat
@@ -182,8 +182,8 @@ mass_prev_cat<-ggplot(avonet_prevalence_filtered,
   geom_point()+
   geom_smooth(method=lm, color="black", alpha=0.5)+
   scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
-  xlab("Log Body mass (g)")+
-  ylab("Log Prevalence (%)")+
+  xlab("Log Body mass")+
+  ylab("Log Prevalence")+
   theme_classic()
 
 mass_prev_cat
@@ -211,7 +211,7 @@ mass_prev_bins <- ggplot(avonet_prevalence_filtered,
                      values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   xlab("Body Mass Category")+
-  ylab("Log Prevalence (%)")+
+  ylab("Log Prevalence")+
   theme_classic()
 
 mass_prev_bins
