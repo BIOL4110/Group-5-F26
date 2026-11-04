@@ -1,3 +1,8 @@
+## 0. install.packages
+install.packages("performance")
+install.packages("see")
+install.packages("effectsize")
+
 ## 1.loading datasets
 competence <- read.csv("data/raw/WNV_Host_Competence.csv")
 prevalence <- read.csv("data/raw/WNV_Host_Prevalence.csv")
@@ -26,7 +31,7 @@ avonet_clean <- avonet |>
 
 head(avonet_clean)
 
-## 4. saving to its own clean file
+## 4. saving cleaned file to data/clean
 write.csv(avonet_clean, "data/clean/avonet_clean.csv", row.names = FALSE)
 
 ## 5. cleaning up competence dataset and calculating averages for virus_dose and pfu_dose per species
@@ -34,7 +39,7 @@ competence_clean <- competence |>
   group_by(species) |> 
   summarise(pfu_dose = mean(pfu_dose, na.rm = TRUE))
 
-## 6. saving to its own clean file
+## 6. saving cleaned file to data/clean
 write.csv(competence_clean, "data/clean/competence_clean.csv", row.names = FALSE)
 
 ## 7. renaming species_name to species to prepare for joining, and cleaning up prevalence dataset by selecting for variables (species, positive_individuals, total_tested)
@@ -44,33 +49,33 @@ prevalence <- prevalence |>
 prevalence_clean <- prevalence |> 
   select(species,positive_individuals,total_tested)
 
-## 8. saving to its own clean file
+## 8. saving cleaned file to data/clean
 write.csv(prevalence_clean,"data/clean/prevalence_clean.csv", row.names = FALSE)
 
-## 9. joining tables by "species" from avonet and competence datasets
-avonet_competence <- competence_clean |> 
-  inner_join(avonet_clean, by="species")
-
-head(avonet_competence)
-
-## 10. organizing joined table by order, family, species, mass, pfu_dose
-avonet_competence <- avonet_competence |> 
-  select(order,family,species,mass,pfu_dose)
-
-head(avonet_competence)
-
-## 10. saving joined table to outputs tables 
-write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
-
-## 11. preparing prevalence table by filtering out and ignoring NA values, solving for prevalence % from positive_individuals / total_tested
+## 9.a) preparing prevalence table for joining by filtering out and ignoring NA values, solving for prevalence % from positive_individuals / total_tested
 prevalence_clean <- prevalence_clean |> 
   group_by(species) |> 
   summarise(positive_individuals=sum(positive_individuals, na.rm = TRUE),
             total_tested=sum(total_tested, na.rm = TRUE)) |> 
   mutate(prevperc=positive_individuals/total_tested *100)
 
-## 11.a) save file
+## 9.b) updating and saving file to data/clean
 write.csv(prevalence_clean,"data/clean/prevalence_clean.csv", row.names = FALSE)
+
+## 10. joining tables by "species" from avonet and competence datasets
+avonet_competence <- competence_clean |> 
+  inner_join(avonet_clean, by="species")
+
+head(avonet_competence)
+
+## 11.a) because columns are not in order --> organizing joined table so that the columns are in order of: order, family, species, mass, pfu_dose
+avonet_competence <- avonet_competence |> 
+  select(order,family,species,mass,pfu_dose)
+
+head(avonet_competence)
+
+## 11.b) saving the organized joined table to outputs/tables 
+write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
   
 ## 12. run ggplot2, sample figure for bodymass vs competence using avonet_competence table
 library(ggplot2)
@@ -83,13 +88,13 @@ mass_pfu <- ggplot(avonet_competence,
   theme_classic()
 mass_pfu
 
-## 13.a) because of outliers, graph looks wonky, so, trying log transformed figure to fix this issue. adding columns for log mass and pfu_dose
+## 13.a) because of the outliers, graph looks wonky, so now, trying log transformed figure to fix this issue. adding columns for log mass and log pfu_dose. using log10 to make numbers easier and more consistent and for avoiding skewness
 avonet_competence <- avonet_competence |> 
   mutate(mass_log =log10(mass),
          pfu_dose_log=log10(pfu_dose))
 head(avonet_competence)
 
-## 13.b) save updated table with log
+## 13.b) save updated table with log to outputs/tables
 write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
 
 ## 13.c) non-categorized graph of log pfu_dose and log body mass
@@ -97,15 +102,15 @@ mass_pfu_log<-ggplot(avonet_competence,
                 aes(mass_log,pfu_dose_log))+
   geom_point()+
   geom_smooth(method=lm, color="red", alpha=0.5)+
-  xlab("Log body mass")+
-  ylab("Log mean PFU dose")+
+  xlab("Log10 body mass")+
+  ylab("Log10 mean PFU dose")+
   theme_classic(base_size = 15)
 mass_pfu_log
 
 ## 13.d) save graph
 ggsave("outputs/figures/mass_pfu_log.png", plot = mass_pfu_log, width = 8, height = 6, dpi = 300)
 
-## 14. continuing from step 11, now joining prevalence and avonet to create a table for bodymass vs prevalence %
+## 14. continuing to prevalence data now, joining prevalence and avonet to create a table for bodymass vs prevalence %
 avonet_prevalence <- avonet_clean |> 
   inner_join(prevalence_clean, by="species")
 
@@ -123,28 +128,30 @@ mass_prev <- ggplot(avonet_prevalence,
   theme_classic()
 mass_prev
 
-## 17.a) similarly, due to outliers, log table for bodymass vs prev; update and save file with log values
+## 17.a) similarly, due to outliers, log table for bodymass vs prev
 avonet_prevalence <- avonet_prevalence |> 
   mutate(amass_log =log10(mass),
          prevperc_log=log10(prevperc))
+
+## 17. b) update and save table to its own file
 write.csv(avonet_prevalence, "outputs/tables/avonet_prevalence.csv", row.names = FALSE)
 
-##17. b) filter out the 0-values
+## 17. c) filter out the 0-values
 avonet_prevalence_filtered <- avonet_prevalence |> 
   filter(prevperc>0)
 
 str(avonet_prevalence_filtered)
 
-##17. c) save table to its own file
+##17. d) save table to its own file
 write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered.csv",row.names = FALSE)
 
-## 18. now log figure for bodymass vs prevalence%
+## 18. now, log figure for bodymass vs prevalence%
 mass_prev_log<-ggplot(avonet_prevalence_filtered,
                 aes(amass_log,prevperc_log))+
   geom_point()+
   geom_smooth(method=lm, color="blue", alpha=0.5)+
-  xlab("Log body mass")+
-  ylab("Log prevalence")+
+  xlab("Log10 body mass")+
+  ylab("Log10 prevalence")+
   theme_classic(base_size = 15)
 
 mass_prev_log
@@ -174,11 +181,11 @@ write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered
 mass_pfu_cat<-ggplot(avonet_competence,
                      aes(mass_log,pfu_dose_log))+
   geom_point(aes(color = mass_category, shape = mass_category))+
-  geom_smooth(method="lm", color="blue", alpha=0.3)+
+  geom_smooth(method="lm", color="red", alpha=0.3)+
   scale_color_viridis_d(option="turbo")+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
-  xlab("Log body mass")+
-  ylab("Log mean PFU Dose")+
+  xlab("Log10 body mass")+
+  ylab("Log10 mean PFU Dose")+
   theme_classic(base_size = 15)
 
 mass_pfu_cat
@@ -192,8 +199,8 @@ mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
   geom_smooth(method=lm, color="blue", alpha=0.3)+
   scale_color_viridis_d()+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
-  xlab("Log body mass")+
-  ylab("Log prevalence")+
+  xlab("Log10 body mass")+
+  ylab("Log10 prevalence")+
   theme_classic(base_size = 15)
 
 mass_prev_cat
@@ -209,8 +216,8 @@ mass_pfu_box <- ggplot(avonet_competence,
   scale_color_viridis_d(option = "turbo")+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
-  xlab("Body Mass Category")+
-  ylab("Log Mean PFU Dose")+
+  xlab("Body mass category")+
+  ylab("Log10 mean PFU dose")+
   theme_classic(base_size = 15)
 
 mass_pfu_box
@@ -226,8 +233,8 @@ mass_prev_box <- ggplot(avonet_prevalence_filtered,
   scale_color_viridis_d()+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
-  xlab("Body Mass Category")+
-  ylab("Log Prevalence")+
+  xlab("Body mass category")+
+  ylab("Log10 prevalence")+
   theme_classic(base_size = 15)
 
 mass_prev_box
@@ -269,8 +276,7 @@ library(broom)
 tidy(lm_pfu,conf.int=TRUE)
 tidy(lm_prev, conf.int=TRUE)
 
-## 25.d) to calculate effect size for ANOVA, install.packages("effectsize") after gooooooogling for so long holy-
-install.packages("effectsize")
+## 25.d) to calculate effect size for ANOVA, install.packages("effectsize") if you haven't yet, after searching for so long holy-
 library(effectsize)
 effectsize(anova_pfu)
 effectsize(anova_prev)
@@ -278,9 +284,6 @@ effectsize(anova_prev)
 ## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
 
 ## note for step 26, please install packages if you do not have it!
-install.packages("performance")
-install.packages("see")
-
 
 library(performance)
 
