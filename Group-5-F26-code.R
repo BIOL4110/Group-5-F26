@@ -92,15 +92,18 @@ head(avonet_competence)
 ## 13.b) save updated table with log
 write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
 
-##13.c) graph log pfu_dose and log body mass
+## 13.c) non-categorized graph of log pfu_dose and log body mass
 mass_pfu_log<-ggplot(avonet_competence,
                 aes(mass_log,pfu_dose_log))+
   geom_point()+
   geom_smooth(method=lm, color="red", alpha=0.5)+
   xlab("Log body mass")+
-  ylab("Log mean PFU Dose")+
-  theme_classic()
+  ylab("Log mean PFU dose")+
+  theme_classic(base_size = 15)
 mass_pfu_log
+
+## 13.d) save graph
+ggsave("outputs/figures/mass_pfu_log.png", plot = mass_pfu_log, width = 8, height = 6, dpi = 300)
 
 ## 14. continuing from step 11, now joining prevalence and avonet to create a table for bodymass vs prevalence %
 avonet_prevalence <- avonet_clean |> 
@@ -142,9 +145,12 @@ mass_prev_log<-ggplot(avonet_prevalence_filtered,
   geom_smooth(method=lm, color="blue", alpha=0.5)+
   xlab("Log body mass")+
   ylab("Log prevalence")+
-  theme_classic()
+  theme_classic(base_size = 15)
 
 mass_prev_log
+
+## 18.a) save graph
+ggsave("outputs/figures/mass_prev_log.png", plot = mass_prev_log, width = 8, height = 6, dpi = 300)
 
 ## 19. now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
 avonet_competence <- avonet_competence |> 
@@ -166,55 +172,68 @@ write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered
 
 ## 21. graphing categorical bodymass vs competence
 mass_pfu_cat<-ggplot(avonet_competence,
-                     aes(mass_log,pfu_dose_log, colour=mass_category))+
-  geom_point()+
-  geom_smooth(method=lm, color="black", alpha=0.5)+
-  scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
-  xlab("Log Body mass")+
-  ylab("Log Mean PFU Dose")+
-  theme_classic()
+                     aes(mass_log,pfu_dose_log))+
+  geom_point(aes(color = mass_category, shape = mass_category))+
+  geom_smooth(method="lm", color="blue", alpha=0.3)+
+  scale_color_viridis_d(option="turbo")+
+  labs(color = "Body Mass Category", shape = "Body Mass Category")+
+  xlab("Log body mass")+
+  ylab("Log mean PFU Dose")+
+  theme_classic(base_size = 15)
 
 mass_pfu_cat
 
+## 21.a) save graph
+ggsave("outputs/figures/mass_pfu_cat.png", plot = mass_pfu_cat, width = 8, height = 6, dpi = 300)
+
 ## 22. graphing categorical bodymass vs prevalence%
-mass_prev_cat<-ggplot(avonet_prevalence_filtered,
-                     aes(amass_log,prevperc_log, colour=amass_category))+
-  geom_point()+
-  geom_smooth(method=lm, color="black", alpha=0.5)+
-  scale_color_manual(name="Body Mass Category", values = c("Small" ="red", "Medium"="orange", "Large"="blue"))+
-  xlab("Log Body mass")+
-  ylab("Log Prevalence")+
-  theme_classic()
+mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
+  geom_point(aes(colour = amass_category, shape = amass_category))+
+  geom_smooth(method=lm, color="blue", alpha=0.3)+
+  scale_color_viridis_d(option = "plasma")+
+  labs(color = "Body Mass Category", shape = "Body Mass Category")+
+  xlab("Log body mass")+
+  ylab("Log prevalence")+
+  theme_classic(base_size = 15)
 
 mass_prev_cat
 
+## 22.a) save graph
+ggsave("outputs/figures/mass_prev_cat.png", plot = mass_prev_cat, width = 8, height = 6, dpi = 300)
+
 ## 23. Graphing with boxplots/bins for competence
-mass_pfu_bins <- ggplot(avonet_competence, 
-  aes(mass_category, pfu_dose_log, colour = mass_category))+ 
-  geom_boxplot(alpha = 0.7)+
-  geom_jitter(alpha = 0.3)+
-  scale_color_manual(name = "Mass Category",
-                     values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
+mass_pfu_box <- ggplot(avonet_competence, 
+  aes(mass_category, pfu_dose_log))+ 
+  geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+
+  geom_jitter(aes(colour = mass_category, shape = mass_category),size = 2, alpha = 0.7)+
+  scale_color_viridis_d(option = "turbo")+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
+  labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body Mass Category")+
   ylab("Log Mean PFU Dose")+
-  theme_classic()
+  theme_classic(base_size = 15)
 
-mass_pfu_bins
+mass_pfu_box
+
+## 23.a) save graph
+ggsave("outputs/figures/mass_pfu_box.png", plot = mass_pfu_box, width = 8, height = 6, dpi = 300)
 
 ## 24. Graphing with bins for prevalence
-mass_prev_bins <- ggplot(avonet_prevalence_filtered, 
-                        aes(amass_category, prevperc_log, colour = amass_category))+ 
-  geom_boxplot(alpha = 0.7)+
-  geom_jitter(alpha = 0.3)+
-  scale_color_manual(name = "Mass Category",
-                     values = c("Small"="red", "Medium"="orange", "Large"="blue"))+
+mass_prev_box <- ggplot(avonet_prevalence_filtered, 
+                        aes(amass_category, prevperc_log))+ 
+  geom_boxplot(aes(colour = amass_category), outlier.shape = NA)+
+  geom_jitter(aes(colour = amass_category, shape = amass_category), size= 2, alpha = 0.7)+
+  scale_color_viridis_d(option = "plasma")+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
+  labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body Mass Category")+
   ylab("Log Prevalence")+
-  theme_classic()
+  theme_classic(base_size = 15)
 
-mass_prev_bins
+mass_prev_box
+
+## 24.a) save graph
+ggsave("outputs/figures/mass_prev_box.png", plot = mass_prev_box, width = 8, height = 6, dpi = 300)
 
 ## 25. statistical analyses - Oct 27 new session
 
