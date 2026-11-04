@@ -190,7 +190,7 @@ ggsave("outputs/figures/mass_pfu_cat.png", plot = mass_pfu_cat, width = 8, heigh
 mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
   geom_point(aes(colour = amass_category, shape = amass_category))+
   geom_smooth(method=lm, color="blue", alpha=0.3)+
-  scale_color_viridis_d(option = "plasma")+
+  scale_color_viridis_d()+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Log body mass")+
   ylab("Log prevalence")+
@@ -223,7 +223,7 @@ mass_prev_box <- ggplot(avonet_prevalence_filtered,
                         aes(amass_category, prevperc_log))+ 
   geom_boxplot(aes(colour = amass_category), outlier.shape = NA)+
   geom_jitter(aes(colour = amass_category, shape = amass_category), size= 2, alpha = 0.7)+
-  scale_color_viridis_d(option = "plasma")+
+  scale_color_viridis_d()+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body Mass Category")+
