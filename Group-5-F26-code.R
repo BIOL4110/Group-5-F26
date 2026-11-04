@@ -304,7 +304,7 @@ dev.off()
 ## performance lm_prev
 png("outputs/figures/perf_lm_prev.png", width = 3600, height = 2400, units = "px", res = 300)
 check_model(lm_prev)
-dev.off()
+dev
 
 ## That's it!!!
 
