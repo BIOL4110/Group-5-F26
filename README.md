@@ -33,10 +33,11 @@ Only one script, but heavily annotated with steps, in order as well: ["Group-5-F
 - Note: first 17-20-ish steps of the R-code script was done in one session since most of it was repetitive steps (one night!), so the first/initial R script commit/upload was big
 
 ## REQUIRED R PACKAGES
-- dplyr: install.packages(dplyr); for data cleaning, filtering, summarizing, and joining datasets
-- ggplot2: install.packages(ggplot2); for creating scatterplots, boxplots
-- performance: install.packages(performance); to evaluate if chosen models fit the data and see the quality of modelfit
-    - see: install.packages(see); to generate visuals for diagnostic plots following performance function
+- dplyr: install.packages("dplyr""); for data cleaning, filtering, summarizing, and joining datasets
+- ggplot2: install.packages("ggplot2""); for creating scatterplots, boxplots
+- performance: install.packages("performance""); to evaluate if chosen models fit the data and see the quality of modelfit
+    - see: install.packages("see""); to generate visuals for diagnostic plots following performance function
+- effectsize: install.packages("effectsize")to calculate for effect size (Eta2) for ANOVA analysis
     
 ## DATA DICTIONARY
 Link to [Data Dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)

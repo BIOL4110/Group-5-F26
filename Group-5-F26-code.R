@@ -269,9 +269,12 @@ library(broom)
 tidy(lm_pfu,conf.int=TRUE)
 tidy(lm_prev, conf.int=TRUE)
 
-## 25.d) to calculate confidence intervals and SEM (SEM = sqrt(s^2/n)) for ANOVA
-table(model.frame(anova_pfu)$mass_category)
-table(model.frame(anova_prev)$amass_category)
+## 25.d) to calculate effect size for ANOVA, install.packages("effectsize") after gooooooogling for so long holy-
+install.packages("effectsize")
+library(effectsize)
+effectsize(anova_pfu)
+effectsize(anova_prev)
+
 ## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
 
 ## note for step 26, please install packages if you do not have it!
