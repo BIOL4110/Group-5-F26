@@ -1,7 +1,7 @@
 ## 0. install.packages
 install.packages("performance")
 install.packages("see")
-install.packages("effectsize")
+install.packages("effectsize") ## from https://www.rdocumentation.org/packages/effectsize/versions/1.0.0/topics/effectsize-package
 
 ## 1.loading datasets
 competence <- read.csv("data/raw/WNV_Host_Competence.csv")
@@ -182,7 +182,7 @@ mass_pfu_cat<-ggplot(avonet_competence,
                      aes(mass_log,pfu_dose_log))+
   geom_point(aes(color = mass_category, shape = mass_category))+
   geom_smooth(method="lm", color="red", alpha=0.3)+
-  scale_color_viridis_d(option="turbo")+
+  scale_color_viridis_d(option="turbo")+ ## using a different color scheme but still colourblind friendly by using option="__"
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Log10 body mass")+
   ylab("Log10 mean PFU Dose")+
@@ -211,7 +211,7 @@ ggsave("outputs/figures/mass_prev_cat.png", plot = mass_prev_cat, width = 8, hei
 ## 23. Graphing with boxplots/bins for competence
 mass_pfu_box <- ggplot(avonet_competence, 
   aes(mass_category, pfu_dose_log))+ 
-  geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+
+  geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+ ## added outlier.shape = NA to remove/ignore the default dots that geom_boxplot automatically puts for outlier values
   geom_jitter(aes(colour = mass_category, shape = mass_category),size = 2, alpha = 0.7)+
   scale_color_viridis_d(option = "turbo")+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
