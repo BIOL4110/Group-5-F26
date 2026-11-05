@@ -142,10 +142,10 @@ avonet_prevalence_filtered <- avonet_prevalence |>
 
 str(avonet_prevalence_filtered)
 
-##17. d) save table to its own file
+## 17. d) save table to its own file
 write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered.csv",row.names = FALSE)
 
-## 18. now, log figure for bodymass vs prevalence%
+## 18.a) now, log figure for bodymass vs prevalence%
 mass_prev_log<-ggplot(avonet_prevalence_filtered,
                 aes(amass_log,prevperc_log))+
   geom_point()+
@@ -156,7 +156,7 @@ mass_prev_log<-ggplot(avonet_prevalence_filtered,
 
 mass_prev_log
 
-## 18.a) save graph
+## 18.b) save graph
 ggsave("outputs/figures/mass_prev_log.png", plot = mass_prev_log, width = 8, height = 6, dpi = 300)
 
 ## 19.a) now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
@@ -182,7 +182,7 @@ library(viridisLite)
 viridis(10)
 plasma(10)
 
-## 21. graphing categorical bodymass vs competence
+## 21.a) graphing categorical bodymass vs competence
 mass_pfu_cat<-ggplot(avonet_competence,
                      aes(mass_log,pfu_dose_log))+
   geom_point(aes(color = mass_category, shape = mass_category))+
@@ -196,10 +196,10 @@ mass_pfu_cat<-ggplot(avonet_competence,
 
 mass_pfu_cat
 
-## 21.a) save graph
+## 21.b) save graph
 ggsave("outputs/figures/mass_pfu_cat.png", plot = mass_pfu_cat, width = 8, height = 6, dpi = 300)
 
-## 22. graphing categorical bodymass vs prevalence%
+## 22.a) graphing categorical bodymass vs prevalence%
 mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
   geom_point(aes(colour = amass_category, shape = amass_category))+
   geom_smooth(method=lm, color="blue", alpha=0.3)+
@@ -212,10 +212,10 @@ mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
   
 mass_prev_cat
 
-## 22.a) save graph
+## 22.b) save graph
 ggsave("outputs/figures/mass_prev_cat.png", plot = mass_prev_cat, width = 8, height = 6, dpi = 300)
 
-## 23. Graphing with boxplots/bins for competence
+## 23.a) Graphing with boxplots/bins for competence
 mass_pfu_box <- ggplot(avonet_competence, 
   aes(mass_category, pfu_dose_log))+ 
   geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+ ## added outlier.shape = NA to remove/ignore the default dots that geom_boxplot automatically puts for outlier values
@@ -230,10 +230,10 @@ mass_pfu_box <- ggplot(avonet_competence,
 
 mass_pfu_box
 
-## 23.a) save graph
+## 23.b) save graph
 ggsave("outputs/figures/mass_pfu_box.png", plot = mass_pfu_box, width = 8, height = 6, dpi = 300)
 
-## 24. Graphing with bins for prevalence
+## 24.a) Graphing with bins for prevalence
 mass_prev_box <- ggplot(avonet_prevalence_filtered, 
                         aes(amass_category, prevperc_log))+ 
   geom_boxplot(aes(colour = amass_category), outlier.shape = NA)+
@@ -248,10 +248,10 @@ mass_prev_box <- ggplot(avonet_prevalence_filtered,
 
 mass_prev_box
 
-## 24.a) save graph
+## 24.b) save graph
 ggsave("outputs/figures/mass_prev_box.png", plot = mass_prev_box, width = 8, height = 6, dpi = 300)
 
-## 25. statistical analyses - Oct 27 new session
+## 25.a) statistical analyses - Oct 27 new session
 
 ## note for step 25 --> make sure to reload avonet_competence and avonet_prevalence_filtered if you are doing a new session! I had to do this ;D, but if you are doing it in one session, no need to reload it or reread the files ;D!
 read.csv("outputs/tables/avonet_competence.csv")
@@ -259,38 +259,38 @@ read.csv("outputs/tables/avonet_prevalence_filtered.csv")
 head(avonet_prevalence_filtered)
 head(avonet_competence)
 
-## 25.a)i) anova for pfu to answer if mean log pfu dose differ among small, medium, and large birds?
+## 25.b)i) ANOVA for pfu to answer if mean log pfu dose differ among small, medium, and large birds?
 anova_pfu <- aov(pfu_dose_log~mass_category,
                  data = avonet_competence)
 summary(anova_pfu)
 
-## 25.a)ii) anova for prev to answer if mean prevalence differ among small, medium, and large birds?
+## 25.b)ii) ANOVA for prev to answer if mean prevalence differ among small, medium, and large birds?
 anova_prev <- aov(prevperc_log~amass_category,
                   data=avonet_prevalence_filtered)
 summary(anova_prev)
 
-## 25.b)i) linear regression for pfu to answer if log PFU dose increase/decrease as log body mass increase/decrease?
+## 25.c)i) linear regression for pfu to answer if log PFU dose increase/decrease as log body mass increase/decrease?
 lm_pfu <- lm(pfu_dose_log~mass_log,
              avonet_competence)
 summary(lm_pfu)
 
-## 25.b)ii) linear regression for prevalence to answer if prevalence increase/decrease as log body mass increase/decrease?
+## 25.c)ii) linear regression for prevalence to answer if prevalence increase/decrease as log body mass increase/decrease?
 lm_prev <- lm(prevperc_log ~ amass_log,
               data=avonet_prevalence_filtered)
 summary(lm_prev)
 
-## 25.c) checking for confidence intervals and standard errors for linear regression
+## 25.d) checking for confidence intervals and standard errors for linear regression -- forgot what date I did this, think it was November 3 session
 
 library(broom)
 tidy(lm_pfu,conf.int=TRUE)
 tidy(lm_prev, conf.int=TRUE)
 
-## 25.d) to calculate effect size for ANOVA, install.packages("effectsize") if you haven't yet, after searching for so long holy-
+## 25.e) to calculate effect size for ANOVA, install.packages("effectsize") if you haven't yet; side note, this was so hard to find but after searching for so long I finally found a package that calculates effect size for ANOVA: from https://www.rdocumentation.org/packages/effectsize/versions/1.0.0/topics/effectsize-package
 library(effectsize)
 effectsize(anova_pfu)
 effectsize(anova_prev)
 
-## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages
+## 26. checking for quality and goodness of fit via performance model for anova and linear regression; evaluating if chosen models fit the data --> TA Jelany helped; installed performance and see packages - This was done before November 3 session, most likely week of October 26 lab... then save the models
 
 ## note for step 26, please install packages if you do not have it!
 
