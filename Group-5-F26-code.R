@@ -159,23 +159,28 @@ mass_prev_log
 ## 18.a) save graph
 ggsave("outputs/figures/mass_prev_log.png", plot = mass_prev_log, width = 8, height = 6, dpi = 300)
 
-## 19. now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
+## 19.a) now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
 avonet_competence <- avonet_competence |> 
   mutate(mass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
 str(avonet_competence)
 
-## 19.a) re-saving file to update for mass_category
+## 19.b) re-saving file to update for mass_category
 write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
 
-## 20. then, categorizing mass by small, medium, large for avonet_prevalence so that each category has approx. equal number of data 
+## 20.a) then, categorizing mass by small, medium, large for avonet_prevalence so that each category has approx. equal number of data 
 avonet_prevalence_filtered <- avonet_prevalence_filtered |> 
   mutate(amass_category = case_when(mass<=220.8 ~ "Small", mass <=843.4 ~ "Medium", mass >843.3 ~ "Large" ))
 
 str(avonet_prevalence_filtered)
 
-## 20.a) re-saving file to update for amass_category
+## 20.b) re-saving file to update for amass_category
 write.csv(avonet_prevalence_filtered, "outputs/tables/avonet_prevalence_filtered.csv",row.names = FALSE)
+
+## note: running library(viridisLite) to manually choose color palettes, choosing specific colours but still color-blind friendly
+library(viridisLite)
+viridis(10)
+plasma(10)
 
 ## 21. graphing categorical bodymass vs competence
 mass_pfu_cat<-ggplot(avonet_competence,
@@ -183,6 +188,7 @@ mass_pfu_cat<-ggplot(avonet_competence,
   geom_point(aes(color = mass_category, shape = mass_category))+
   geom_smooth(method="lm", color="red", alpha=0.3)+
   scale_color_viridis_d(option="turbo")+ ## using a different color scheme but still colourblind friendly by using option="__"
+  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FDC926FF"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+ ## legend title
   xlab("Log10 body mass")+
   ylab("Log10 mean PFU Dose")+
@@ -197,12 +203,13 @@ ggsave("outputs/figures/mass_pfu_cat.png", plot = mass_pfu_cat, width = 8, heigh
 mass_prev_cat<-ggplot(avonet_prevalence_filtered,aes(amass_log,prevperc_log))+
   geom_point(aes(colour = amass_category, shape = amass_category))+
   geom_smooth(method=lm, color="blue", alpha=0.3)+
-  scale_color_viridis_d()+
+  scale_color_viridis_d(option = "viridis")+
+  scale_color_manual(values = c("Large" = "#440154FF","Medium"="#26828EFF", "Small"="#B4DE2CFF"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Log10 body mass")+
   ylab("Log10 prevalence")+
   theme_classic(base_size = 15)
-
+  
 mass_prev_cat
 
 ## 22.a) save graph
@@ -214,6 +221,7 @@ mass_pfu_box <- ggplot(avonet_competence,
   geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+ ## added outlier.shape = NA to remove/ignore the default dots that geom_boxplot automatically puts for outlier values
   geom_jitter(aes(colour = mass_category, shape = mass_category),size = 2, alpha = 0.7)+
   scale_color_viridis_d(option = "turbo")+
+  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FDC926FF"))+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body mass category")+
@@ -231,6 +239,7 @@ mass_prev_box <- ggplot(avonet_prevalence_filtered,
   geom_boxplot(aes(colour = amass_category), outlier.shape = NA)+
   geom_jitter(aes(colour = amass_category, shape = amass_category), size= 2, alpha = 0.7)+
   scale_color_viridis_d()+
+  scale_color_manual(values = c("Large" = "#440154FF","Medium"="#26828EFF", "Small"="#B4DE2CFF"))+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body mass category")+
