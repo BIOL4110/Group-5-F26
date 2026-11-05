@@ -104,7 +104,7 @@ mass_pfu_log<-ggplot(avonet_competence,
   geom_smooth(method=lm, color="red", alpha=0.5)+
   xlab("Log10 body mass")+
   ylab("Log10 mean PFU dose")+
-  theme_classic(base_size = 15)
+  theme_classic(base_size = 15) ## base_size for font size
 mass_pfu_log
 
 ## 13.d) save graph
@@ -183,7 +183,7 @@ mass_pfu_cat<-ggplot(avonet_competence,
   geom_point(aes(color = mass_category, shape = mass_category))+
   geom_smooth(method="lm", color="red", alpha=0.3)+
   scale_color_viridis_d(option="turbo")+ ## using a different color scheme but still colourblind friendly by using option="__"
-  labs(color = "Body Mass Category", shape = "Body Mass Category")+
+  labs(color = "Body Mass Category", shape = "Body Mass Category")+ ## legend title
   xlab("Log10 body mass")+
   ylab("Log10 mean PFU Dose")+
   theme_classic(base_size = 15)
