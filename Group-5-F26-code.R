@@ -188,7 +188,7 @@ mass_pfu_cat<-ggplot(avonet_competence,
   geom_point(aes(color = mass_category, shape = mass_category))+
   geom_smooth(method="lm", color="red", alpha=0.3)+
   scale_color_viridis_d(option="turbo")+ ## using a different color scheme but still colourblind friendly by using option="__"
-  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FDC926FF"))+
+  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FA9E3BFF"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+ ## legend title
   xlab("Log10 body mass")+
   ylab("Log10 mean PFU Dose")+
@@ -221,7 +221,7 @@ mass_pfu_box <- ggplot(avonet_competence,
   geom_boxplot(aes(colour = mass_category), outlier.shape = NA)+ ## added outlier.shape = NA to remove/ignore the default dots that geom_boxplot automatically puts for outlier values
   geom_jitter(aes(colour = mass_category, shape = mass_category),size = 2, alpha = 0.7)+
   scale_color_viridis_d(option = "turbo")+
-  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FDC926FF"))+
+  scale_color_manual(values = c("Large" = "#47039FFF","Medium"="#9C179EFF", "Small"="#FA9E3BFF"))+
   scale_x_discrete(limits = c("Small", "Medium","Large"))+
   labs(color = "Body Mass Category", shape = "Body Mass Category")+
   xlab("Body mass category")+
