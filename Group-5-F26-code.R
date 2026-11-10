@@ -34,7 +34,7 @@ head(avonet_clean)
 ## 4. saving cleaned file to data/clean
 write.csv(avonet_clean, "data/clean/avonet_clean.csv", row.names = FALSE)
 
-## 5. cleaning up competence dataset and calculating averages for virus_dose and pfu_dose per species
+## 5. cleaning up competence dataset and calculating averages for pfu_dose per species
 competence_clean <- competence |> 
   group_by(species) |> 
   summarise(pfu_dose = mean(pfu_dose, na.rm = TRUE))
