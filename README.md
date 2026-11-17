@@ -38,6 +38,8 @@ Only one script, but heavily annotated with steps, in order as well: ["Group-5-F
 - performance: install.packages("performance"); to evaluate if chosen models fit the data and see the quality of modelfit
     - see: install.packages("see"); to generate visuals for diagnostic plots following performance function
 - effectsize: install.packages("effectsize"); to calculate for effect size (Eta2) for ANOVA analysis
+- viridisLite: install.packages("viridisLite"); for manually choosing colourblind-friendly colors for the graphs
+- broom: install.packages("broom"); checking for confidence intervals and standard errors for linear regression
     
 ## DATA DICTIONARY
 Link to [Data Dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)
