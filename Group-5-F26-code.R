@@ -159,7 +159,7 @@ mass_prev_log
 ## 18.b) save graph
 ggsave("outputs/figures/mass_prev_log.png", plot = mass_prev_log, width = 8, height = 6, dpi = 300)
 
-## 19.a) now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category
+## 19.a) now, categorizing mass by small, medium, large for avonet_competence, I looked at the dataset manually and divided the groups as equally as possible so that there are approx. equal number of data for each category, large = 23, medium = 23, small = 24
 avonet_competence <- avonet_competence |> 
   mutate(mass_category = case_when(mass<=77.1 ~ "Small", mass <=312 ~ "Medium", mass >312 ~ "Large" ))
 
@@ -168,7 +168,7 @@ str(avonet_competence)
 ## 19.b) re-saving file to update for mass_category
 write.csv(avonet_competence,"outputs/tables/avonet_competence.csv", row.names = FALSE)
 
-## 20.a) then, categorizing mass by small, medium, large for avonet_prevalence so that each category has approx. equal number of data 
+## 20.a) then, categorizing mass by small, medium, large for avonet_prevalence so that each category has approx. equal number of data, large = 9, medium = 8, small = 9
 avonet_prevalence_filtered <- avonet_prevalence_filtered |> 
   mutate(amass_category = case_when(mass<=220.8 ~ "Small", mass <=843.4 ~ "Medium", mass >843.3 ~ "Large" ))
 
