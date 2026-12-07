@@ -318,5 +318,22 @@ png("outputs/figures/perf_lm_prev.png", width = 3600, height = 2400, units = "px
 check_model(lm_prev)
 dev.off()
 
+## 27. saving analyses tables to outputs/tables
+
+write.csv(tidy(anova_pfu), "outputs/tables/anova_pfu.csv", row.names = FALSE)
+
+write.csv(tidy(anova_prev), "outputs/tables/anova_prev.csv", row.names = FALSE)
+
+write.csv(tidy(lm_pfu, conf.int = TRUE), "outputs/tables/lm_pfu.csv", row.names = FALSE)
+
+write.csv(tidy(lm_prev, conf.int = TRUE), "outputs/tables/lm_prev.csv", row.names = FALSE)
+
+write.csv(glance(lm_pfu), "outputs/tables/lm_pfu_stats.csv", row.names = FALSE)
+
+write.csv(glance(lm_prev), "outputs/tables/lm_prev_stats.csv", row.names = FALSE)
+
+write.csv(effectsize(anova_pfu), "outputs/tables/anova_pfu_es.csv", row.names = FALSE)
+
+write.csv(effectsize(anova_prev), "outputs/tables/anova_prev_es.csv", row.names = FALSE)
 ## That's it!!!
 
