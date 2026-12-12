@@ -44,5 +44,9 @@ Only one script, but heavily annotated with steps, in order as well: ["Group-5-F
 ## DATA DICTIONARY
 Link to [Data Dictionary](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/Group5_DataDictionary.docx)
 
+## Final Paper
+
+[Final Paper](https://github.com/BIOL4110/Group-5-F26/blob/main/worddocs/BIOL4110_Group-5_Final-Paper.pdf)
+
 ###### Taylor Florence, Mackenzie Hodgins, Georgia Jones, Antoinette Livingston, & Grace Raymond 
     
